@@ -1,0 +1,469 @@
+/* Reset and Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f4f7fa, #e9eff5);
+    color: #333;
+    font-size: 16px;
+    height:50vh;
+    line-height: 1.6;
+    padding-bottom: 80px; /* Space for footer */
+}
+
+/* Navbar styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    padding: 12px 40px;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Logo style */
+.navbar .logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    /* text-transform: uppercase; */
+    letter-spacing: 2px;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Logo animation (underline) */
+.navbar .logo::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    left: 0;
+    bottom: -5px;
+    background-color: #fff;
+    transition: 0.4s ease;
+}
+
+.navbar .logo:hover::after {
+    width: 100%;
+}
+
+/* Nav links */
+.navbar a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    margin-left: 25px;
+    transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+    color: #222;
+}
+/* Active link style */
+.navbar a.active {
+    color: #ffea00; /* Bright yellow for highlight */
+    font-weight: bold;
+    border-bottom: 3px solid #ffea00;
+}
+
+
+
+/* Headings */
+h1, h2 {
+    text-align: center;
+    margin: 20px 0;
+    color: #333;
+    animation: fadeInDown 1s ease-in-out;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background: url('https://source.unsplash.com/1600x900/?medicine,hospital') no-repeat center/cover;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 40px;
+    border-radius: 8px;
+    animation: fadeInUp 1.2s ease-in-out;
+    text-align: center;
+}
+
+.hero-overlay h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.hero-overlay p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* Button Styling */
+.btn-primary {
+    background: #28a745;
+    color: white;
+    padding: 12px 20px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-primary:hover {
+    background: #218838;
+    transform: scale(1.1);
+}
+/* Section Styling */
+.section {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    animation: fadeInUp 1.2s ease-in-out;
+}
+
+.section h2 {
+    font-size: 2rem;
+    color: #007bff;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+.section h2::after {
+    content: '';
+    width: 60px;
+    height: 4px;
+    background: #007bff;
+    display: block;
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+.section p, 
+.section ul, 
+.section ol {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.8;
+    margin-top: 10px;
+}
+
+/* Features and Tips List Styling */
+.section ul, .section ol {
+    text-align: left;
+    max-width: 800px;
+    margin: 20px auto;
+    padding-left: 20px;
+}
+
+.section li {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    padding-left: 10px;
+    position: relative;
+}
+
+.section li::before {
+    content: '✔';
+    color: #28a745;
+    font-weight: bold;
+    position: absolute;
+    left: -20px;
+}
+
+/* Health Tips Highlight */
+.health-tips li strong {
+    color: #ff5722;
+}
+
+/* Hover Effect for Sections */
+.section:hover {
+    transform: scale(1.02);
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* Responsive Design for Sections */
+@media (max-width: 768px) {
+    .section {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    .section h2 {
+        font-size: 1.5rem;
+    }
+}
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f9f9f9;
+    color: #333;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    animation: slideIn 1.2s ease;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover, .nav-links .active {
+    color: #ffdd00;
+}
+
+.content {
+    padding: 30px;
+    text-align: center;
+}
+
+.flash {
+    background: #ffef96;
+    padding: 10px;
+    margin: 10px auto;
+    width: fit-content;
+    border-radius: 8px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.shop-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    width: 220px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #0d6efd;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: #0b5ed7;
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+table {
+    margin: auto;
+    border-collapse: collapse;
+    width: 80%;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+th {
+    background: #0dcaf0;
+    color: white;
+}
+
+
+/* Form Styling */
+form {
+    max-width: 380px;  /* Reduced width */
+    margin: 10px auto; /* Less margin */
+    background: white;
+    padding: 15px; /* Reduced padding */
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    animation: fadeInUp 0.8s ease-in-out; /* Faster animation */
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="file"],
+form select {
+    width: 100%;
+    padding: 8px; /* Reduced padding */
+    margin-bottom: 12px; /* Less space */
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px; /* Slightly smaller font */
+    transition: all 0.3s ease;
+}
+
+form input[type="text"]:focus,
+form input[type="number"]:focus,
+form input[type="file"]:focus,
+form select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 6px rgba(0, 123, 255, 0.25);
+}
+
+form input[type="submit"] {
+    width: 100%;
+    padding: 10px; /* Reduced padding */
+    background: #007bff;
+    color: white;
+    font-size: 15px; /* Slightly smaller */
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+form input[type="submit"]:hover {
+    background: #0056b3;
+    transform: scale(1.03); /* Slightly less zoom */
+}
+
+/* Output Section & Cards */
+.output-section,
+.doctor-details {
+    max-width: 700px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    animation: fadeInUp 1.5s ease-in-out;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 40px; /* Reduced height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+
+.footer-icons a {
+    color: white;
+    margin: 0 10px;
+    font-size: 22px;
+    transition: transform 0.3s ease;
+}
+
+.footer-icons a:hover {
+    transform: scale(1.2);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    0% { opacity: 0; transform: translateY(-40px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-overlay h1 {
+        font-size: 2rem;
+    }
+
+    .hero-overlay p {
+        font-size: 1rem;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        text-align: center;
+    }
+
+    .navbar a {
+        display: block;
+        margin: 5px 0;
+    }
+
+    form {
+        width: 90%;
+    }
+
+    .output-section,
+    .doctor-details {
+        width: 90%;
+    }
+}

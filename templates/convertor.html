@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Convertor</h1>
+    <form method="POST" action="{{ url_for('convertor') }}" enctype="multipart/form-data">
+        <!-- Image upload -->
+        <label for="prescription_image">Upload Prescription Image (optional):</label>
+        <input type="file" name="prescription_image"><br><br>
+
+        <!-- Text input -->
+        <!-- <label for="manual_text">Or type medicine name(s) if you don't have a prescription:</label><br>
+        <textarea name="manual_text" rows="4" cols="50"
+                  placeholder="Example: paracetamol, ibuprofen"></textarea>
+        <br><br> -->
+
+        <!-- Language selection -->
+        <label for="language">Select Language:</label>
+        <select name="language" required>
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="ta">Tamil</option>
+            <option value="hi">Hindi</option>
+        </select><br><br>
+
+        <input type="submit" value="Convert">
+    </form>
+
+    <div class="output-section">
+        {% if extracted_text %}
+            <h2>Extracted Text:</h2>
+            <p>{{ extracted_text }}</p>
+        {% endif %}
+
+        {% if translated_text %}
+            <h2>Translated Medicine Usage Details:</h2>
+            <p>{{ translated_text }}</p>
+        {% endif %}
+
+        {% if audio_path %}
+            <h2>Audio Download:</h2>
+            <audio controls>
+                <source src="{{ url_for('static', filename='usage_audio.mp3') }}" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+            <br><br>
+            <a href="{{ url_for('static', filename='usage_audio.mp3') }}" class="download-link" download="usage_audio.mp3">Download Audio</a>
+        {% endif %}
+    </div>
+{% endblock %}

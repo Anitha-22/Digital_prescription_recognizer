@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+    <h1>Contact Form</h1>
+    <form method="POST" action="{{ url_for('contact') }}">
+        <input type="text" name="name" placeholder="Name" required><br>
+        <input type="number" name="age" placeholder="Age" required><br>
+        <input type="text" name="location" placeholder="Location" required><br>
+        <input type="text" name="country" placeholder="Country" required><br>
+        <input type="submit" value="Submit">
+    </form>
+    {% if doctor_info %}
+    <p style="color: #007bff; font-weight: bold; margin-top: 10px;">
+        ✅ Scroll down to see the doctor details.
+    </p>
+{% endif %}
+    <div  id="doctor-details" class="doctor-details">
+    <h2>Doctor Details:</h2>
+    {% if doctor_info %}
+        {% if doctor_info != "No doctor details found." %}
+            <p>Hospital: {{ doctor_info['hospital_name'] }}</p>
+            <p>Doctor: {{ doctor_info['doctor_name'] }}</p>
+            <p>Specialization: {{ doctor_info['specialization'] }}</p>
+            <p>Email: {{ doctor_info['email'] }}</p>
+            <p>Location: {{ doctor_info['location'] }}</p>
+            <p>Country: {{ doctor_info['country'] }}</p>
+            <p>Phone: {{ doctor_info['phone_no'] }}</p>
+        {% else %}
+            <p>{{ doctor_info }}</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+    
+
+{% endblock %}
